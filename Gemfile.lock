@@ -126,7 +126,7 @@ GEM
       ice_cube (~> 0.16)
       logger
     ice_cube (0.17.0)
-    image_processing (2.2.0)
+    image_processing (2.3.1)
     importmap-rails (2.2.3)
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
@@ -412,7 +412,7 @@ DEPENDENCIES
   debug
   factory_bot_rails (~> 6.5)
   icalendar (~> 2.13)
-  image_processing (~> 2.2)
+  image_processing (~> 2.3)
   importmap-rails
   jbuilder
   kamal
