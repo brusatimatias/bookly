@@ -45,7 +45,7 @@ gem "thruster", require: false
 gem "rails-i18n", "~> 8.0"
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 
 # Calendar files (.ics) for appointments [https://github.com/icalendar/icalendar]
 gem "icalendar", "~> 2.13"
