@@ -200,7 +200,7 @@ There's no cookie banner because there's nothing to consent to: only session and
 
 ## Tech stack
 
-- Ruby 3.4.1 and Rails 8.1
+- Ruby 3.4.13 and Rails 8.1
 - PostgreSQL, with `btree_gist` for the exclusion constraints
 - Hotwire: Turbo 8 (Drive, page refreshes with morphing) and Stimulus, through importmap
 - Tailwind CSS 4 (`tailwindcss-rails`), Propshaft
@@ -215,7 +215,7 @@ There's no cookie banner because there's nothing to consent to: only session and
 
 ### Requirements
 
-- Ruby 3.4.1
+- Ruby 3.4.13
 - PostgreSQL (local socket, authenticated as your OS user)
 
 ### Setup
