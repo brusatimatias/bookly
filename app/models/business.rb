@@ -8,8 +8,8 @@ class Business < ApplicationRecord
   # itself) and the app's own top-level routes.
   RESERVED_SLUGS = %w[
     admin api app assets blog cable dashboard docs ftp help invitations locale
-    login logout mail new passwords platform rails session sessions signup
-    smtp static status support up www
+    legal login logout mail new passwords platform privacy rails session
+    sessions signup smtp static status support terms up www
   ].freeze
 
   # Currencies a business can charge in (ISO 4217 codes).

@@ -1,0 +1,129 @@
+en:
+  legal:
+    document:
+      updated_on: "Last updated: %{date}"
+      questions: "Any questions? Write to us at"
+    privacy:
+      title: "Privacy policy"
+      intro: "This policy explains what personal data Bookly keeps, what it's used for and how you can ask us to correct or delete it. Bookly is run by %{operator}."
+      sections:
+        roles:
+          title: "Who is responsible for your data"
+          body:
+            - "If you request an appointment, the business you request it from is responsible for your data: it decides what to use it for, and it's who you should contact first. Bookly stores and processes it on that business's behalf."
+            - "If you have a Bookly account, because you signed up a business or belong to its team, %{operator} is responsible for your account's data."
+        customer_data:
+          title: "Data about people who request appointments"
+          body:
+            - "You don't need an account. When you request an appointment we keep:"
+          items:
+            - "Your name, your email and, if you leave it, your phone number."
+            - "Your appointments: service, professional, date, price, status and history of changes, including any reasons written when cancelling or rejecting."
+        account_data:
+          title: "Data about businesses and their teams"
+          body:
+            - "About people with an account we keep:"
+          items:
+            - "Name, email and password. The password is stored as an irreversible hash: nobody can read it."
+            - "The IP address and browser of each sign in."
+            - "The professional profile, with its photo if there is one, working hours and time blocks."
+            - "The business's details: name, contact, address, logo and settings."
+            - "The email of people invited to join a team."
+        purposes:
+          title: "What we use it for"
+          body:
+            - "We only use data to make the service work. We don't sell it, we don't use it for advertising and we don't send promotional emails."
+          items:
+            - "Managing appointments and showing them to the business and its customer."
+            - "Sending emails about appointments (confirmations, changes and reminders), invitations and password resets."
+            - "Calculating the statistics each business sees about its own activity."
+            - "Protecting the service, for example by limiting how many requests come from the same IP address."
+        sharing:
+          title: "Who can see it"
+          body:
+            - "A business's team sees its own customers' data, and no business sees another's. Professionals' names and photos, and the business's contact details, are shown on its public page."
+            - "The people who run Bookly can access data when it's needed to operate the service or give support. It's also processed by the providers we use to host the application and send emails, which may be in other countries. Other than that, we only hand it over if the law requires it."
+        cookies:
+          title: "Cookies"
+          body:
+            - "We only use cookies the site needs to work. There are no advertising or analytics cookies."
+          items:
+            - "Session cookies, which keep you signed in and protect forms."
+            - "The language cookie, which remembers the one you chose."
+        retention:
+          title: "How long we keep it"
+          body:
+            - "We keep data for as long as the business uses Bookly, because it's part of its appointment history. It isn't deleted automatically: it's deleted or anonymized when you ask, except for anything the law requires us to keep."
+        rights:
+          title: "Your rights"
+          body:
+            - "You can ask to access, correct, update or delete your data at any time, free of charge. If you requested an appointment, write to the business; if it doesn't answer, or if you have an account, write to us at %{email}. We'll ask you to write from the registered email to confirm it's you."
+            - "In Argentina these rights are protected by the Personal Data Protection Act (Ley 25.326). If you believe they weren't respected, you can complain to the Agencia de Acceso a la Información Pública, the authority that enforces it."
+        security:
+          title: "Security"
+          body:
+            - "Each business only accesses its own data, and each person what their role allows. An appointment's personal link lets anyone who has it see and manage the appointment without a password: don't share it."
+        changes:
+          title: "Changes to this policy"
+          body:
+            - "If we change this policy, we publish the new version on this page with its date. If the change is important, we email everyone who has an account."
+    terms:
+      title: "Terms of service"
+      intro: "These terms govern the use of Bookly, an online appointment booking service run by %{operator}. By creating an account or requesting an appointment, you accept them."
+      sections:
+        service:
+          title: "What Bookly is"
+          body:
+            - "Bookly gives businesses a page to receive appointment requests and a panel to manage them. It's currently free and doesn't process payments: published prices are informative and are paid directly to the business."
+        bookings:
+          title: "If you request an appointment"
+          body:
+            - "The service you book is provided by the business, not by Bookly. The business is responsible for its service, its prices, its hours and the information it publishes."
+          items:
+            - "A request isn't a confirmed appointment: the business can accept or reject it, and it expires if it isn't answered in time."
+            - "Each business decides until when a confirmed appointment can be cancelled or changed. After that, you have to contact the business directly."
+            - "If you ask to change a confirmed appointment, your previous time is released immediately and the new one is subject to the business's confirmation."
+            - "You must use true information and only request appointments you intend to attend."
+        accounts:
+          title: "If you have an account"
+          body:
+            - "To sign up a business you must be over 18 and able to act on its behalf. Look after your password: you're responsible for what is done with your account."
+        businesses:
+          title: "If you sign up a business"
+          body:
+            - "You're responsible for what your business publishes and for how it treats its customers. In particular, you agree to:"
+          items:
+            - "Publish truthful information and keep it up to date."
+            - "Answer requests and honor the appointments you confirm."
+            - "Use your customers' data only to manage their appointments, and comply with data protection laws."
+            - "Invite to your team only people who should see that information."
+        content:
+          title: "Your content"
+          body:
+            - "The texts, photos and logos you upload remain yours. You allow us to store them and show them on your pages and in emails to your customers, and you assure us that you have the right to use them."
+        acceptable_use:
+          title: "What isn't allowed"
+          body:
+            - "You can't use Bookly to:"
+          items:
+            - "Offer illegal services or impersonate another person or business."
+            - "Make false or automated requests."
+            - "Try to access other people's data or interfere with the service."
+        suspension:
+          title: "Suspension and closing your account"
+          body:
+            - "We can suspend a business that doesn't follow these terms. While it's suspended, its public pages and its panel aren't available."
+            - "You can ask us to close your account or your business whenever you want by writing to %{email}."
+        liability:
+          title: "Availability and liability"
+          body:
+            - "We work to keep Bookly running well, but we don't guarantee that it's always available or that every email arrives. An appointment's status is the one its personal link shows."
+            - "As far as the law allows, we aren't liable for the services businesses provide or for damage caused by interruptions of the service. None of this limits the rights the law gives consumers."
+        changes:
+          title: "Changes to these terms"
+          body:
+            - "If we change these terms, we publish the new version on this page with its date. If the change is important, we email everyone who has an account."
+        law:
+          title: "Governing law"
+          body:
+            - "These terms are governed by the laws of Argentina, without prejudice to the protection given by the law of the place where you live."
