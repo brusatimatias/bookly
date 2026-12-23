@@ -3,6 +3,14 @@ require "rails_helper"
 RSpec.describe "Layouts", type: :request do
   let(:business) { create(:business, name: "Barbería Centro") }
 
+  it "serves its font itself, without calling third parties" do
+    get root_path
+
+    head = Nokogiri::HTML(response.body).at_css("head")
+    expect(head.at_css("link[rel=preload][as=font]")["href"]).to match(%r{\A/assets/inter-latin-\w+\.woff2\z})
+    expect(head.css("link").map { |link| link["href"] }).to all(start_with("/"))
+  end
+
   describe "public layout" do
     it "has the header with sign in link and the footer" do
       get root_path
