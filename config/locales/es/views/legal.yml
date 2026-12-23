@@ -3,6 +3,12 @@ es:
     document:
       updated_on: "Última actualización: %{date}"
       questions: "¿Tenés preguntas? Escribinos a"
+    notice:
+      terms: "términos del servicio"
+      privacy: "política de privacidad"
+      account_html: "Al crear tu cuenta aceptás los %{terms} y la %{privacy}."
+      business_html: "Al crear el negocio aceptás los %{terms} y la %{privacy}."
+      booking_html: "Al pedir el turno aceptás los %{terms} y la %{privacy}. El negocio recibe tus datos para gestionarlo."
     privacy:
       title: "Política de privacidad"
       intro: "Esta política explica qué datos personales guarda Bookly, para qué se usan y cómo podés pedir que los corrijamos o los borremos. Bookly es operado por %{operator}."
@@ -18,6 +24,7 @@ es:
             - "No hace falta crear una cuenta. Cuando pedís un turno guardamos:"
           items:
             - "Tu nombre, tu email y, si lo dejás, tu teléfono."
+            - "Los comentarios que escribas en el pedido."
             - "Tus turnos: servicio, profesional, fecha, precio, estado e historial de cambios, incluidos los motivos que se escriban al cancelar o rechazar."
         account_data:
           title: "Datos de los negocios y sus equipos"

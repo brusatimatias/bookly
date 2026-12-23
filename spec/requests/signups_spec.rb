@@ -17,6 +17,13 @@ RSpec.describe "Signups", type: :request do
                                        "(GMT-03:00) Buenos Aires", "ARS — Peso argentino", ".example.com</span>")
     end
 
+    it "says that creating the account accepts the terms and the privacy policy" do
+      get new_signup_path
+
+      expect(response.body).to include("Al crear tu cuenta aceptás los <a", 'href="http://example.com/terms">términos del servicio</a>',
+                                       'href="http://example.com/privacy">política de privacidad</a>')
+    end
+
     it "creates the account and the business, signs in and opens the new business's panel" do
       expect { sign_up(**account, **business_attributes) }.to change(User, :count).by(1).and change(Business, :count).by(1)
 
@@ -74,7 +81,7 @@ RSpec.describe "Signups", type: :request do
     it "asks only for the business" do
       get new_signup_path
 
-      expect(response.body).to include("Vas a administrarlo con tu cuenta martin@example.com.")
+      expect(response.body).to include("Vas a administrarlo con tu cuenta martin@example.com.", "Al crear el negocio aceptás")
       expect(response.body).not_to include("Tu cuenta", "Tu nombre")
     end
 

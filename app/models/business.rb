@@ -90,6 +90,12 @@ class Business < ApplicationRecord
     slug
   end
 
+  # Until when a customer can cancel or change a confirmed appointment that
+  # starts at the given time.
+  def cancellation_deadline(starts_at)
+    starts_at - cancellation_window_hours.hours
+  end
+
   def suspend!
     update!(status: :suspended, suspended_at: Time.current)
   end

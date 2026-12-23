@@ -174,6 +174,29 @@ RSpec.describe "Bookings", type: :request do
       expect(response.body).to include("Tus datos", "Pedir turno", "el negocio tiene hasta 24 h para confirmarlo")
     end
 
+    it "says until when it can be cancelled, before sending it" do
+      get new_booking_path(service_id: haircut.id, professional_id: "any", starts_at: thursday_nine.iso8601)
+
+      deadline = I18n.with_locale(:es) { I18n.l(thursday_nine - 24.hours, format: :weekday_hour) }
+      expect(response.body).to include("podés cancelarlo o cambiarlo hasta el #{deadline}.")
+    end
+
+    it "warns when it will be too late to cancel it online" do
+      business.update!(cancellation_window_hours: 48)
+
+      get new_booking_path(service_id: haircut.id, professional_id: "any", starts_at: thursday_nine.iso8601)
+
+      expect(response.body).to include("vas a tener que contactar al negocio")
+      expect(response.body).not_to include("podés cancelarlo o cambiarlo hasta")
+    end
+
+    it "links to the terms and the privacy policy, on the app's domain" do
+      get new_booking_path(service_id: haircut.id, professional_id: "any", starts_at: thursday_nine.iso8601)
+
+      expect(response.body).to include("Al pedir el turno aceptás los <a", 'href="http://example.com/terms">términos del servicio</a>',
+                                       'href="http://example.com/privacy">política de privacidad</a>')
+    end
+
     it "creates a pending appointment for the customer" do
       expect { send_request }.to change { in_business { Appointment.count } }.by(1)
 

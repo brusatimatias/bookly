@@ -3,6 +3,12 @@ en:
     document:
       updated_on: "Last updated: %{date}"
       questions: "Any questions? Write to us at"
+    notice:
+      terms: "terms of service"
+      privacy: "privacy policy"
+      account_html: "By creating your account you accept the %{terms} and the %{privacy}."
+      business_html: "By creating the business you accept the %{terms} and the %{privacy}."
+      booking_html: "By requesting the appointment you accept the %{terms} and the %{privacy}. The business receives your details to manage it."
     privacy:
       title: "Privacy policy"
       intro: "This policy explains what personal data Bookly keeps, what it's used for and how you can ask us to correct or delete it. Bookly is run by %{operator}."
@@ -18,6 +24,7 @@ en:
             - "You don't need an account. When you request an appointment we keep:"
           items:
             - "Your name, your email and, if you leave it, your phone number."
+            - "Any comments you write in the request."
             - "Your appointments: service, professional, date, price, status and history of changes, including any reasons written when cancelling or rejecting."
         account_data:
           title: "Data about businesses and their teams"
