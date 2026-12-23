@@ -1,0 +1,9 @@
+<%# Links to the legal pages, which live on the app's domain. contact: true adds
+    Bookly's email (not on a business's pages: customers write to the business). %>
+<nav aria-label="<%= t(".label") %>" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-500">
+  <%= link_to t(".privacy"), privacy_url(subdomain: false), class: "hover:text-gray-900 hover:underline" %>
+  <%= link_to t(".terms"), terms_url(subdomain: false), class: "hover:text-gray-900 hover:underline" %>
+  <% if local_assigns[:contact] %>
+    <%= mail_to legal_details[:email], t(".contact"), class: "hover:text-gray-900 hover:underline" %>
+  <% end %>
+</nav>

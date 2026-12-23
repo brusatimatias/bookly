@@ -5,8 +5,15 @@ es:
       dashboard: "Mis negocios"
       platform: "Plataforma"
       sign_out: "Cerrar sesión"
-      footer: "© %{year} Bookly · Reservas de turnos online"
-      powered_by: "Reservas online con Bookly"
+    shared:
+      footer:
+        copyright: "© %{year} Bookly · Reservas de turnos online"
+        powered_by: "Reservas online con Bookly"
+      legal_links:
+        label: "Información legal"
+        privacy: "Privacidad"
+        terms: "Términos"
+        contact: "Contacto"
     admin:
       navigation: "Panel del negocio"
       home: "Inicio"

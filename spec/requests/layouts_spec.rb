@@ -17,6 +17,39 @@ RSpec.describe "Layouts", type: :request do
       expect(response.body).to include("Reservas online con Bookly")
       expect(response.body).not_to include(new_session_path)
     end
+
+    it "links to the legal pages and Bookly's contact in the footer" do
+      get root_path
+
+      expect(footer.css("a").map { |link| link["href"] }).to eq([
+        "http://example.com/privacy", "http://example.com/terms", "mailto:#{Rails.configuration.x.contact_email}"
+      ])
+    end
+
+    it "shows the business's contact and the legal pages, on the app's domain, in a business's footer" do
+      business.update!(address: "Av. Siempreviva 742", contact_phone: "11 5555-0000", contact_email: "hola@centro.example")
+      use_business_host(business)
+      get business_path
+
+      expect(footer.text).to include("Barbería Centro", "Av. Siempreviva 742")
+      expect(footer.css("a").map { |link| link["href"] }).to eq(%w[
+        tel:1155550000 mailto:hola@centro.example http://example.com/ http://example.com/privacy http://example.com/terms
+      ])
+    end
+
+    it "leaves a suspended business's details out of the footer" do
+      business.update!(address: "Av. Siempreviva 742")
+      business.suspend!
+      use_business_host(business)
+      get business_path
+
+      expect(footer.text).to include("Privacidad")
+      expect(footer.text).not_to include("Barbería Centro", "Av. Siempreviva 742")
+    end
+
+    def footer
+      Nokogiri::HTML(response.body).at_css("footer")
+    end
   end
 
   describe "auth layout" do
@@ -25,6 +58,7 @@ RSpec.describe "Layouts", type: :request do
 
       expect(response.body).to include('class="card', "English")
       expect(response.body).not_to include("<footer")
+      expect(response.body).to include("http://example.com/privacy", "http://example.com/terms")
     end
   end
 
