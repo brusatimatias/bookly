@@ -1,0 +1,31 @@
+<%# A legal text: title, date, intro and its sections, each with a title,
+    paragraphs (body) and optionally a list (items). %>
+<article class="mx-auto max-w-3xl">
+  <%= render "shared/page_header", title: title,
+    subtitle: t("legal.document.updated_on", date: l(LegalController::UPDATED_ON, format: :long)) %>
+
+  <div class="card card-body space-y-8 leading-relaxed text-gray-700 sm:p-8">
+    <p><%= intro %></p>
+
+    <% sections.each do |key, section| %>
+      <section id="<%= key.to_s.dasherize %>" class="space-y-3">
+        <h2 class="text-lg font-semibold text-gray-900"><%= section[:title] %></h2>
+        <% section[:body].each do |paragraph| %>
+          <p><%= paragraph %></p>
+        <% end %>
+        <% if section[:items] %>
+          <ul class="list-disc space-y-2 pl-5">
+            <% section[:items].each do |item| %>
+              <li><%= item %></li>
+            <% end %>
+          </ul>
+        <% end %>
+      </section>
+    <% end %>
+
+    <p class="border-t border-gray-100 pt-6">
+      <%= t("legal.document.questions") %>
+      <%= mail_to legal_details[:email], class: "link break-all" %>
+    </p>
+  </div>
+</article>

@@ -13,7 +13,7 @@ RSpec.describe "Invitations", type: :request do
       get invitation_path(token)
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Invitación a Barbería Centro", "Lucía te invitó a sumarte como profesional", "Crear cuenta y aceptar")
+      expect(response.body).to include("Invitación a Barbería Centro", "Lucía te invitó a sumarte como profesional", "Crear cuenta y aceptar", "Al crear tu cuenta aceptás los <a")
     end
 
     it "creates the account, joins the business and signs in" do

@@ -31,6 +31,8 @@ es:
       optional: "Opcional."
       notes_placeholder: "Algo que el negocio deba saber"
       confirmation_hint: "El horario queda reservado para vos y el negocio tiene hasta %{hours} h para confirmarlo."
+      cancellation_open: "Una vez confirmado, podés cancelarlo o cambiarlo hasta el %{deadline}."
+      cancellation_closed: "Falta poco para este horario: una vez confirmado, para cancelarlo o cambiarlo vas a tener que contactar al negocio."
       submit: "Pedir turno"
     create:
       requested: "¡Listo! Enviamos tu pedido. El negocio lo va a confirmar."

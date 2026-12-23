@@ -1,0 +1,29 @@
+<%# The public layout's footer. A business's pages show how to reach it, while
+    it's active, and credit Bookly; the rest are Bookly's own. %>
+<footer class="border-t border-gray-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-gray-500 sm:px-6">
+    <% if branded_business %>
+      <div class="mb-6 flex flex-col gap-3 border-b border-gray-100 pb-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+        <p class="font-semibold text-gray-900"><%= branded_business.name %></p>
+        <% if branded_business.address.present? %>
+          <p class="flex items-center gap-1.5"><%= icon "map-pin", class: "size-4 shrink-0 text-gray-400" %><%= branded_business.address %></p>
+        <% end %>
+        <% if branded_business.contact_phone.present? %>
+          <p class="flex items-center gap-1.5"><%= icon "phone", class: "size-4 shrink-0 text-gray-400" %><%= link_to branded_business.contact_phone, "tel:#{branded_business.contact_phone.delete(" -")}", class: "link" %></p>
+        <% end %>
+        <% if branded_business.contact_email.present? %>
+          <p class="flex min-w-0 items-center gap-1.5"><%= icon "envelope", class: "size-4 shrink-0 text-gray-400" %><%= mail_to branded_business.contact_email, class: "link break-all" %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <% if Current.business %>
+        <p><%= link_to t(".powered_by"), root_url(subdomain: false), class: "hover:text-gray-900 hover:underline" %></p>
+      <% else %>
+        <p><%= t(".copyright", year: Date.current.year) %></p>
+      <% end %>
+      <%= render "layouts/shared/legal_links", contact: Current.business.nil? %>
+    </div>
+  </div>
+</footer>

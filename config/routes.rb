@@ -36,6 +36,8 @@ Rails.application.routes.draw do
     resources :invitations, param: :token, only: %i[ show update ]
     get "signup", to: "signups#new", as: :new_signup
     post "signup", to: "signups#create", as: :signup
+    get "privacy", to: "legal#privacy", as: :privacy
+    get "terms", to: "legal#terms", as: :terms
 
     # The platform panel, for Bookly's own team (User#platform_admin).
     namespace :platform do

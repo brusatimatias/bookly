@@ -1,0 +1,136 @@
+es:
+  legal:
+    document:
+      updated_on: "Última actualización: %{date}"
+      questions: "¿Tenés preguntas? Escribinos a"
+    notice:
+      terms: "términos del servicio"
+      privacy: "política de privacidad"
+      account_html: "Al crear tu cuenta aceptás los %{terms} y la %{privacy}."
+      business_html: "Al crear el negocio aceptás los %{terms} y la %{privacy}."
+      booking_html: "Al pedir el turno aceptás los %{terms} y la %{privacy}. El negocio recibe tus datos para gestionarlo."
+    privacy:
+      title: "Política de privacidad"
+      intro: "Esta política explica qué datos personales guarda Bookly, para qué se usan y cómo podés pedir que los corrijamos o los borremos. Bookly es operado por %{operator}."
+      sections:
+        roles:
+          title: "Quién es responsable de tus datos"
+          body:
+            - "Si pedís un turno, el responsable de tus datos es el negocio al que se lo pedís: decide para qué los usa y es a quien tenés que acudir primero. Bookly los guarda y los procesa por cuenta de ese negocio."
+            - "Si tenés una cuenta en Bookly, porque registraste un negocio o formás parte de su equipo, el responsable de los datos de tu cuenta es %{operator}."
+        customer_data:
+          title: "Datos de quienes piden turnos"
+          body:
+            - "No hace falta crear una cuenta. Cuando pedís un turno guardamos:"
+          items:
+            - "Tu nombre, tu email y, si lo dejás, tu teléfono."
+            - "Los comentarios que escribas en el pedido."
+            - "Tus turnos: servicio, profesional, fecha, precio, estado e historial de cambios, incluidos los motivos que se escriban al cancelar o rechazar."
+        account_data:
+          title: "Datos de los negocios y sus equipos"
+          body:
+            - "De quienes tienen una cuenta guardamos:"
+          items:
+            - "Nombre, email y contraseña. La contraseña se guarda cifrada de forma irreversible: nadie puede leerla."
+            - "La dirección IP y el navegador de cada inicio de sesión."
+            - "El perfil profesional, con su foto si la hay, sus horarios y sus bloqueos de agenda."
+            - "Los datos del negocio: nombre, contacto, dirección, logo y configuración."
+            - "El email de las personas invitadas a sumarse a un equipo."
+        purposes:
+          title: "Para qué los usamos"
+          body:
+            - "Usamos los datos solo para que el servicio funcione. No los vendemos, no los usamos para publicidad y no enviamos emails promocionales."
+          items:
+            - "Gestionar los turnos y mostrárselos al negocio y a su cliente."
+            - "Enviar emails sobre los turnos (confirmaciones, cambios y recordatorios), las invitaciones y la recuperación de contraseñas."
+            - "Calcular las estadísticas que cada negocio ve sobre su propia actividad."
+            - "Proteger el servicio, por ejemplo limitando la cantidad de pedidos desde una misma dirección IP."
+        sharing:
+          title: "Quién puede verlos"
+          body:
+            - "El equipo del negocio ve los datos de sus propios clientes, y ningún negocio ve los de otro. El nombre y la foto de los profesionales, y los datos de contacto del negocio, se muestran en su página pública."
+            - "Quienes administran Bookly pueden acceder a los datos cuando hace falta para operar el servicio o dar soporte. También los procesan los proveedores que usamos para alojar la aplicación y enviar emails, que pueden estar en otros países. Fuera de eso, solo los entregamos si la ley nos obliga."
+        cookies:
+          title: "Cookies"
+          body:
+            - "Usamos únicamente cookies necesarias para que el sitio funcione. No hay cookies de publicidad ni de análisis."
+          items:
+            - "Las de sesión, que mantienen tu cuenta abierta y protegen los formularios."
+            - "La de idioma, que recuerda el que elegiste."
+        retention:
+          title: "Cuánto tiempo los guardamos"
+          body:
+            - "Guardamos los datos mientras el negocio use Bookly, porque forman parte de su historial de turnos. No se borran automáticamente: se eliminan o se anonimizan cuando lo pedís, salvo los que la ley obligue a conservar."
+        rights:
+          title: "Tus derechos"
+          body:
+            - "Podés pedir en cualquier momento acceder a tus datos, corregirlos, actualizarlos o borrarlos, sin costo. Si pediste un turno, escribile al negocio; si no te responde, o si tenés una cuenta, escribinos a %{email}. Vamos a pedirte que escribas desde el email registrado para confirmar que sos vos."
+            - "En Argentina estos derechos están protegidos por la Ley 25.326 de Protección de los Datos Personales. Si creés que no se respetaron, podés reclamar ante la Agencia de Acceso a la Información Pública, el órgano de control de esa ley."
+        security:
+          title: "Seguridad"
+          body:
+            - "Cada negocio accede solo a sus datos, y cada persona a lo que su rol le permite. El link personal de un turno permite verlo y gestionarlo sin contraseña: no lo compartas."
+        changes:
+          title: "Cambios en esta política"
+          body:
+            - "Si cambiamos esta política, publicamos la nueva versión en esta página con su fecha. Si el cambio es importante, avisamos por email a quienes tienen una cuenta."
+    terms:
+      title: "Términos del servicio"
+      intro: "Estos términos regulan el uso de Bookly, un servicio de reserva de turnos online operado por %{operator}. Al crear una cuenta o pedir un turno, los aceptás."
+      sections:
+        service:
+          title: "Qué es Bookly"
+          body:
+            - "Bookly les da a los negocios una página para recibir pedidos de turnos y un panel para gestionarlos. Hoy es gratuito y no procesa pagos: los precios publicados son informativos y se pagan directamente al negocio."
+        bookings:
+          title: "Si pedís un turno"
+          body:
+            - "El servicio que reservás lo presta el negocio, no Bookly. El negocio es responsable de su atención, sus precios, sus horarios y la información que publica."
+          items:
+            - "Un pedido no es un turno confirmado: el negocio puede aceptarlo o rechazarlo, y vence si no lo responde a tiempo."
+            - "Cada negocio define hasta cuándo se puede cancelar o cambiar un turno confirmado. Después de ese plazo, tenés que contactarlo directamente."
+            - "Si pedís cambiar un turno confirmado, tu horario anterior se libera en el momento y el nuevo queda sujeto a la confirmación del negocio."
+            - "Tenés que usar datos verdaderos y pedir solo turnos a los que pensás ir."
+        accounts:
+          title: "Si tenés una cuenta"
+          body:
+            - "Para registrar un negocio tenés que ser mayor de 18 años y poder actuar en su nombre. Cuidá tu contraseña: sos responsable de lo que se haga con tu cuenta."
+        businesses:
+          title: "Si registrás un negocio"
+          body:
+            - "Sos responsable de lo que tu negocio publica y de cómo trata a sus clientes. En particular, te comprometés a:"
+          items:
+            - "Publicar información veraz y mantenerla actualizada."
+            - "Responder los pedidos y respetar los turnos que confirmás."
+            - "Usar los datos de tus clientes solo para gestionar sus turnos, y cumplir con las leyes de protección de datos."
+            - "Invitar a tu equipo solo a personas que deban ver esa información."
+        content:
+          title: "Tu contenido"
+          body:
+            - "Los textos, fotos y logos que subís siguen siendo tuyos. Nos autorizás a guardarlos y mostrarlos en tus páginas y en los emails a tus clientes, y nos asegurás que tenés derecho a usarlos."
+        acceptable_use:
+          title: "Usos no permitidos"
+          body:
+            - "No podés usar Bookly para:"
+          items:
+            - "Ofrecer servicios ilegales o hacerte pasar por otra persona o negocio."
+            - "Hacer pedidos falsos o automatizados."
+            - "Intentar acceder a datos ajenos o interferir con el funcionamiento del servicio."
+        suspension:
+          title: "Suspensión y baja"
+          body:
+            - "Podemos suspender un negocio que no cumpla estos términos. Mientras está suspendido, sus páginas públicas y su panel no están disponibles."
+            - "Podés pedir la baja de tu cuenta o de tu negocio cuando quieras escribiendo a %{email}."
+        liability:
+          title: "Disponibilidad y responsabilidad"
+          body:
+            - "Trabajamos para que Bookly funcione bien, pero no garantizamos que esté siempre disponible ni que cada email llegue a destino. El estado de un turno es el que muestra su link personal."
+            - "En la medida en que la ley lo permita, no respondemos por los servicios que prestan los negocios ni por los daños derivados de interrupciones del servicio. Nada de esto limita los derechos que la ley les da a los consumidores."
+        changes:
+          title: "Cambios en estos términos"
+          body:
+            - "Si cambiamos estos términos, publicamos la nueva versión en esta página con su fecha. Si el cambio es importante, avisamos por email a quienes tienen una cuenta."
+        law:
+          title: "Ley aplicable"
+          body:
+            - "Estos términos se rigen por las leyes de la República Argentina, sin perjuicio de la protección que te dé la ley del lugar donde vivís."

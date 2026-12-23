@@ -31,6 +31,8 @@ en:
       optional: "Optional."
       notes_placeholder: "Anything the business should know"
       confirmation_hint: "The time is held for you and the business has up to %{hours} h to confirm it."
+      cancellation_open: "Once it's confirmed, you can cancel or change it until %{deadline}."
+      cancellation_closed: "This time is coming up soon: once it's confirmed, you'll have to contact the business to cancel or change it."
       submit: "Request appointment"
     create:
       requested: "Done! Your request was sent. The business will confirm it."
