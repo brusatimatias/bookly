@@ -86,7 +86,7 @@ class Appointment < ApplicationRecord
   # on their own (the business's cancellation window); later, they contact
   # the business.
   def customer_deadline
-    starts_at - Current.business!.cancellation_window_hours.hours
+    Current.business!.cancellation_deadline(starts_at)
   end
 
   # A request can be withdrawn while it waits for an answer.

@@ -1,0 +1,4 @@
+<% content_for :title, "#{t(".title")} · #{t("app_name")}" %>
+
+<%= render "legal/document", title: t(".title"), intro: t(".intro", **legal_details),
+  sections: t(".sections", **legal_details, deep_interpolation: true) %>

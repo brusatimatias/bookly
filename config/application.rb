@@ -46,6 +46,11 @@ module Bookly
     # and take replies at its contact email (BusinessMailer).
     config.x.mail_from = ENV.fetch("BOOKLY_MAIL_FROM", "no-reply@bookly.test")
 
+    # Who runs this Bookly and where to reach them, shown on the legal pages.
+    # The defaults are placeholders: set both in production.
+    config.x.operator_name = ENV.fetch("BOOKLY_OPERATOR_NAME", "Bookly")
+    config.x.contact_email = ENV.fetch("BOOKLY_CONTACT_EMAIL", "contacto@bookly.test")
+
     # Don't generate system test files.
     config.generators.system_tests = nil
   end

@@ -45,10 +45,6 @@
       <%= yield %>
     </main>
 
-    <footer class="border-t border-gray-200 bg-white">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 text-sm text-gray-500 sm:px-6">
-        <p><%= Current.business ? t(".powered_by") : t(".footer", year: Date.current.year) %></p>
-      </div>
-    </footer>
+    <%= render "layouts/shared/footer" %>
   </body>
 </html>

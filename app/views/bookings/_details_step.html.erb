@@ -28,10 +28,21 @@
   </div>
 
   <div class="flex flex-col gap-4 border-t border-gray-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
-    <p class="flex items-start gap-2 text-sm text-gray-600">
-      <%= icon "clock", class: "mt-0.5 size-4 shrink-0 text-gray-400" %>
-      <span><%= t(".confirmation_hint", hours: Current.business.request_expiration_hours) %></span>
-    </p>
+    <div class="space-y-2 text-sm text-gray-600">
+      <p class="flex items-start gap-2">
+        <%= icon "clock", class: "mt-0.5 size-4 shrink-0 text-gray-400" %>
+        <span><%= t(".confirmation_hint", hours: Current.business.request_expiration_hours) %></span>
+      </p>
+      <p class="flex items-start gap-2">
+        <%= icon "calendar", class: "mt-0.5 size-4 shrink-0 text-gray-400" %>
+        <span>
+          <% deadline = Current.business.cancellation_deadline(@slot.starts_at) %>
+          <%= deadline.future? ? t(".cancellation_open", deadline: l(deadline, format: :weekday_hour)) : t(".cancellation_closed") %>
+        </span>
+      </p>
+    </div>
     <%= form.submit t(".submit"), class: "btn-primary shrink-0" %>
   </div>
+
+  <%= legal_notice(:booking) %>
 <% end %>

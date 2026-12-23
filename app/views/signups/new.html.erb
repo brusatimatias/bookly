@@ -59,6 +59,7 @@
   <%= render "businesses/regional_fields", form: form %>
 
   <%= form.submit t(".submit"), class: "btn-primary btn-block" %>
+  <%= legal_notice(@registration.new_account? ? :account : :business) %>
 <% end %>
 
 <p class="mt-6 text-center text-sm text-gray-600">
