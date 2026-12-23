@@ -21,6 +21,7 @@ Built with Rails 8.1, Ruby 3.4, PostgreSQL, Hotwire and Tailwind 4. No Node, no 
   - [Live updates](#live-updates)
   - [Statistics and caching](#statistics-and-caching)
   - [Time zones and languages](#time-zones-and-languages)
+  - [Privacy and legal pages](#privacy-and-legal-pages)
 - [Security](#security)
 - [Testing](#testing)
 - [Tech stack](#tech-stack)
@@ -33,7 +34,7 @@ Built with Rails 8.1, Ruby 3.4, PostgreSQL, Hotwire and Tailwind 4. No Node, no 
 
 - **Booking in four steps** from the business's page, on its own subdomain and with its logo and color: service, professional (or "any"), a free time and contact details. With "any professional" the least busy free one is assigned. The request holds the time until the business answers.
 - **A personal link** to follow the appointment: its status, the business's reason if it was rejected or cancelled, a calendar file once it's confirmed, and the business's contact. The page updates by itself when the business answers.
-- **Cancel or reschedule** a confirmed appointment, or withdraw a request, until the business's cancellation window closes. Rescheduling frees the old time at once and waits for the business's confirmation again.
+- **Cancel or reschedule** a confirmed appointment, or withdraw a request, until the business's cancellation window closes; the booking form says until when before the request is sent. Rescheduling frees the old time at once and waits for the business's confirmation again.
 - **Emails for every change** (request received, confirmed, rejected, cancelled, expired, moved to another professional, change of time received) and a reminder before the appointment, with `.ics` files that keep the customer's calendar up to date.
 
 **For businesses**
@@ -56,6 +57,7 @@ Built with Rails 8.1, Ruby 3.4, PostgreSQL, Hotwire and Tailwind 4. No Node, no 
 **Everywhere**
 
 - **Spanish and English.** Business pages and emails use the business's language and time zone; everything else follows the visitor's browser, with a language switcher.
+- **Privacy policy and terms of service**, linked from every public page's footer and from the forms that collect personal data. A business's footer also shows how to reach it.
 - **Responsive UI** built from a small set of shared components, with a sidebar panel that collapses on phones.
 
 ## Screenshots
@@ -168,6 +170,12 @@ The result is a hash of plain values, cached as a whole in Solid Cache. The key 
 
 Instants are stored in UTC and shown in the business's time zone; inside a request `Time.zone` is the business's. Working hours are wall clock times (`09:00` means nine in the business's zone, whatever the season). Every string goes through `t()` in Spanish and English, missing translations raise in development and test, and a spec fails if both languages don't define the same keys.
 
+### Privacy and legal pages
+
+`/privacy` and `/terms` describe what the app really does: what it stores about customers and teams, who sees it, which cookies it sets, and that the business, not Bookly, provides the service. Their text lives in the locale files, in both languages. Who runs the platform and the contact email come from the environment, since each deployment has its own. They're a reasonable draft written with Argentine law (25.326) in mind, not legal advice.
+
+There's no cookie banner because there's nothing to consent to: only session and language cookies, no analytics or advertising. The Inter font is served by the app too, so visiting a page doesn't share the visitor's IP address with a font provider. Signing up, accepting an invitation and requesting an appointment show a notice next to the button instead of a checkbox. Deleting or anonymizing a person's data is done by hand, on request.
+
 ## Security
 
 - **Authentication** comes from the Rails 8 generator: bcrypt passwords, a signed, `httponly` session cookie and password reset by email. Sign in and the panel only answer on the app's own domain, so the cookie is never sent to a business's subdomain. Authentication is required by default; public controllers opt out explicitly.
@@ -182,7 +190,7 @@ Instants are stored in UTC and shown in the business's time zone; inside a reque
 
 ## Testing
 
-- **RSpec** with FactoryBot: about 870 examples covering models, form objects, jobs, mailers, helpers and requests. Request specs exercise the full stack (routing, tenancy, permissions, rendering) against a real PostgreSQL database, with no mocks of the database: the exclusion and check constraints are tested too.
+- **RSpec** with FactoryBot: about 890 examples covering models, form objects, jobs, mailers, helpers and requests. Request specs exercise the full stack (routing, tenancy, permissions, rendering) against a real PostgreSQL database, with no mocks of the database: the exclusion and check constraints are tested too.
 - **Time is frozen** (`travel_to`) wherever the result depends on it: availability, expiration, reminders, the agenda, the statistics' periods.
 - **The statistics** are tested metric by metric against hand-built histories (the period's edges in the business's time zone, prices copied at booking, reassignments that don't restart the response clock), and their cache by its hits, its expirations and the entries each member and business gets.
 - **Hosts** are tested explicitly: what each one serves (a business's subdomain, the app's domain with or without `www`, reserved and unknown subdomains) and the old paths' redirects.
@@ -253,6 +261,15 @@ To try a booking, use the button on a business page ("Pedir un turno" / "Book an
 
 Emails sent in development (invitations, password resets, appointment emails and reminders) can be read at http://localhost:3000/letter_opener. Seeding sends none; every appointment email can be previewed with the seeded data at http://localhost:3000/rails/mailers. Emails are sent from `no-reply@bookly.test` unless `BOOKLY_MAIL_FROM` says otherwise.
 
+### Legal pages
+
+Set who runs the platform and its contact email, shown on the privacy policy, the terms and the footer, before publishing them (the defaults are placeholders):
+
+```bash
+BOOKLY_OPERATOR_NAME="Your name or company"
+BOOKLY_CONTACT_EMAIL="contact@example.com"
+```
+
 ### Tests and checks
 
 ```bash
@@ -279,6 +296,7 @@ After the MVP, step by step:
 
 - [x] Business statistics, cached with Solid Cache
 - [x] Subdomains and branding
+- [x] Privacy policy, terms of service and footer
 - [ ] Schema-per-business migration (comparative exercise)
 - [ ] Deployment
 - [ ] Custom domains for businesses

@@ -21,6 +21,7 @@ Multi-tenant appointment booking app, built in stages. Done so far:
 - Project documentation: the README (features, architecture, data model, design decisions, security, testing) with diagrams and screenshots in `doc/`; see "Documentation".
 - Business statistics in the panel, cached with Solid Cache; see "Statistics".
 - Public pages on each business's subdomain, and the business's brand (logo and color) on them and on customer emails; see "Routing" and "Branding".
+- Privacy policy, terms of service, the public footer and legal notices on forms; see "Legal pages".
 
 Owners sign up their business at `/signup`; everyone else joins a business by invitation.
 
@@ -68,7 +69,7 @@ Seeds (`bin/rails db:seed`) create three businesses (a barbershop, an English-sp
 
 Every page is built from the shared pieces below; don't hand-roll styles that already exist, and don't ship bare pages (use cards, page headers and empty states).
 
-- **Theme** (`@theme` in `app/assets/tailwind/application.css`): `brand-50…900` (indigo) for anything branded, Inter as `font-sans`, `shadow-card`. Use `brand-*`, not raw `indigo-*`, so the theme changes in one place and public pages take the business's color (see "Branding"). Light gray page background, white cards.
+- **Theme** (`@theme` in `app/assets/tailwind/application.css`): `brand-50…900` (indigo) for anything branded, Inter as `font-sans` (served by the app from `app/assets/fonts`; pages never load anything from third parties), `shadow-card`. Use `brand-*`, not raw `indigo-*`, so the theme changes in one place and public pages take the business's color (see "Branding"). Light gray page background, white cards.
 - **Component classes** (declared with `@utility`, so they compose and take variants like `sm:`):
   - Buttons: `btn-primary`, `btn-secondary`, `btn-danger`, `btn-ghost`; modifiers `btn-sm`, `btn-block`. Destructive inline actions: `btn-ghost btn-sm text-red-600 hover:bg-red-50`.
   - Forms: wrap each field in `.field`, with `.label`, `.input` (also for `select`) and `.hint`. Forms sit in a `card card-body space-y-5`; actions go right-aligned at the bottom.
@@ -147,7 +148,7 @@ Every page is built from the shared pieces below; don't hand-roll styles that al
 ## Appointment management by link
 
 - Customers act from their personal link (`AppointmentByToken` concern: finds the appointment by token within the business, 404 otherwise, exposes `appointment_token` and turns `InvalidTransition` into an alert on the appointment's page). The nested routes take `appointment_token:`.
-- `cancel!(by: :customer, reason: nil)` withdraws a request while it waits, or cancels a confirmed appointment until `Appointment#customer_deadline` (`starts_at` minus the business's `cancellation_window_hours`); the reason is optional. `customer_can_cancel?` / `customer_can_reschedule?` say what the customer may do; past the deadline the page sends them to the business's contact. `Appointments::CancellationsController` asks before cancelling.
+- `cancel!(by: :customer, reason: nil)` withdraws a request while it waits, or cancels a confirmed appointment until `Appointment#customer_deadline` (`starts_at` minus the business's `cancellation_window_hours`); the reason is optional. The deadline is calculated by `Business#cancellation_deadline(starts_at)`, which the booking form's details step also uses to say until when it can be cancelled, before sending the request. `customer_can_cancel?` / `customer_can_reschedule?` say what the customer may do; past the deadline the page sends them to the business's contact. `Appointments::CancellationsController` asks before cancelling.
 - `reschedule!(starts_at, professional)` moves a confirmed appointment (until the same deadline) to another time and back to `pending`, with a new `request_expires_at` (the business's expiration from now, never after the new time). The old time is freed at once: if the business rejects the new one or doesn't answer, the customer loses the appointment, and both the confirmation screen and the rejection form say so. The event's `metadata` keeps `from_starts_at`/`to_starts_at` (UTC ISO 8601) and the professionals when they change. Requests can't be rescheduled (they're withdrawn and requested again).
 - `AppointmentReschedule` (form object) checks the time against `Availability` built with `except: appointment` (so it can move to a time overlapping its own), rejects an overlap with another of the customer's appointments, and with "any professional" picks among the free ones like a new request, trying the next one if the database rejects the first. `Appointments::ReschedulesController` shows the week (without the current time), then a confirmation; the service never changes, and the professional only when the customer had asked for any.
 - Both public `create` actions are rate limited per IP (10 every 10 minutes).
@@ -197,6 +198,14 @@ Every page is built from the shared pieces below; don't hand-roll styles that al
 - Public pages: the `application` layout puts `brand_style_tag(branded_business)` (`BrandingHelper`) in the head, which overrides the `--color-brand-*` theme variables: the color itself as `brand-600` and `color-mix()` shades for the rest. So keep using `brand-*` utilities on public pages; raw colors won't follow the brand. The header shows the business's logo and name (`layouts/shared/_business_logo`). `branded_business` is the current business only while it's active; the panel never takes the brand.
 - Emails: `CustomerAppointmentsMailer` sets `@branded_business`, so the `mailer` layout shows its logo (absolute blob URL) and name, and `email_button`/`email_brand_color` (`MailerHelper`) its color. Other mailers keep Bookly's.
 
+## Legal pages
+
+- `/privacy` and `/terms` (`LegalController`, on the app's domain, public, in the visitor's language). The text is in `views/legal.yml`: `sections`, each with a `title`, a `body` (paragraphs) and optional `items` (a list), rendered by `legal/_document`. Both languages need the same number of paragraphs and items (`spec/requests/legal_spec.rb`).
+- They describe what the app really does. When a change stores new personal data, sets a cookie, sends a new kind of email, shares data with a third party or charges money, update the text in both languages and `LegalController::UPDATED_ON`.
+- Who runs Bookly and its contact email are `config.x.operator_name` (`BOOKLY_OPERATOR_NAME`) and `config.x.contact_email` (`BOOKLY_CONTACT_EMAIL`), read with `legal_details` (`LegalHelper`). The defaults are placeholders.
+- `legal_notice(:account | :business | :booking)` goes under the submit button of forms that create an account, a business or a request.
+- Footer (`layouts/shared/_footer`, public layout): Bookly's pages show the legal links and Bookly's contact; a business's, its own contact (while it's active) and the legal links. The auth layout only has the links (`layouts/shared/_legal_links`). Link to the legal pages with `privacy_url(subdomain: false)`, since they aren't served on subdomains.
+
 ## Multi-tenancy
 
 Single database, shared tables: every per-business table has a `business_id`, and the current tenant lives in `Current.business`.
@@ -211,7 +220,7 @@ Single database, shared tables: every per-business table has a `business_id`, an
 
 ## Routing
 
-- Two host blocks in `config/routes.rb`. A business's public pages (`/`, `/book`, `/appointments/:token...`) are constrained to its subdomain (`Business.subdomain?`: a valid slug that isn't reserved; whether the business exists is checked later). Everything else is constrained to the app's domain, with or without `www`: `/` is the landing page (`HomeController`), then the global app routes (`/session`, `/passwords`, `/locale`, `/dashboard`, `/invitations`, `/signup`, `/platform`, `/letter_opener` in development), and last `scope ":business_slug"` (constrained by `Business::SLUG_FORMAT`) with the panel and the old public paths, which redirect (301, keeping the query) to the subdomain. Sign in and the panel never answer on a business's subdomain, so the session cookie stays on one host.
+- Two host blocks in `config/routes.rb`. A business's public pages (`/`, `/book`, `/appointments/:token...`) are constrained to its subdomain (`Business.subdomain?`: a valid slug that isn't reserved; whether the business exists is checked later). Everything else is constrained to the app's domain, with or without `www`: `/` is the landing page (`HomeController`), then the global app routes (`/session`, `/passwords`, `/locale`, `/dashboard`, `/invitations`, `/signup`, `/privacy`, `/terms`, `/platform`, `/letter_opener` in development), and last `scope ":business_slug"` (constrained by `Business::SLUG_FORMAT`) with the panel and the old public paths, which redirect (301, keeping the query) to the subdomain. Sign in and the panel never answer on a business's subdomain, so the session cookie stays on one host.
 - Links to public pages from another host (the panel, the platform, emails) use `_url` helpers with `public_url_options(business)` (`PublicUrlsHelper`: the subdomain, and clears the panel's `business_slug` default, which would otherwise become a query parameter). On the public pages themselves, plain `_path` helpers.
 - Controllers serving them `include SetCurrentBusiness`: it resolves the business from the panel's `business_slug` or the host's subdomain (404 if unknown), sets `Current.business`, wraps the request in the business's locale and time zone, and renders `businesses/unavailable` (503, always with the public layout) for suspended businesses.
 - `Business::RESERVED_SLUGS` covers the app's top-level paths and the subdomains the domain needs (`www`, `mail`, `app`, ...): add any new top-level path or reserved subdomain there so no business can take it as a slug.
