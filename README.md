@@ -92,7 +92,7 @@ Bookly is a single Rails app rendering HTML. Hotwire does the rest on the client
 - **Domain logic in models and form objects.** `Availability` computes free times; `Appointment` owns its transitions (each one locks the row, checks the status, saves and records an `AppointmentEvent` in one transaction); form objects (`AppointmentRequest`, `AppointmentReschedule`, `BusinessRegistration`, `SetupHours`) handle what spans several records.
 - **Side effects after commit.** An `AppointmentEvent` notifies the right people when its transaction commits, and an appointment broadcasts a refresh. A rolled back change emails nobody and refreshes nothing.
 - **Solid Queue, Solid Cable and Solid Cache** replace Redis: jobs, websocket messages and cache live in their own PostgreSQL databases. `bin/jobs` runs the job workers and two recurring jobs: `ExpireRequestsJob` every minute and `SendRemindersJob` every five minutes. The cache holds the statistics and the rate limits' counters.
-- **Deployment** is set up for Kamal with Docker, with Thruster in front of Puma (not deployed yet).
+- **Deployment:** the repository includes Rails' default Docker and Kamal files, with Thruster in front of Puma. The app isn't deployed.
 
 ## Data model
 
@@ -116,7 +116,7 @@ One database with shared tables, a `business_id` on every per-business row, and 
 2. **Database:** composite foreign keys make mixed rows impossible, whatever the code does.
 3. **Requests:** the business comes from the host or the path, never from a parameter; panel queries also go through the member's permissions (`Membership#visible_appointments`), and anything outside them is a 404.
 
-Code that legitimately spans businesses (the expiration and reminder jobs, the platform panel) opts out explicitly with `BusinessScoped.across_businesses { ... }`, so cross-tenant access stays greppable. A schema-per-business version is on the roadmap as a comparative exercise.
+Code that legitimately spans businesses (the expiration and reminder jobs, the platform panel) opts out explicitly with `BusinessScoped.across_businesses { ... }`, so cross-tenant access stays greppable. A schema-per-business version is a [possible next step](#possible-next-steps), as a comparative exercise.
 
 ### Subdomains and branding
 
@@ -297,6 +297,11 @@ After the MVP, step by step:
 - [x] Business statistics, cached with Solid Cache
 - [x] Subdomains and branding
 - [x] Privacy policy, terms of service and footer
-- [ ] Schema-per-business migration (comparative exercise)
-- [ ] Deployment
-- [ ] Custom domains for businesses
+
+### Possible next steps
+
+Ideas the project could grow into, not planned work:
+
+- Schema-per-business multi-tenancy, as a comparative exercise
+- Deployment with Kamal
+- Custom domains for businesses
